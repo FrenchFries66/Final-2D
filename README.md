@@ -8,7 +8,9 @@ One problem I ran into was that the Game view was completely brown when I presse
 I fixed it by setting the camera's Position Z to -10, so the sprites are between the Near and Far clipping planes. To confirm, I set Z back to 0 and the screen turned brown again. I also set Y to 1.5 so the player can see the platforms above. I learned that even in 2D, objects still have a Z position and the camera must be in front of them.
 
 ### Milestone 2
-One technical problem I had was that the cat's `Capsule Collider 2D` was too big. The cat could not pass through some gaps that looked wide enough, and its movement felt jerky. In Milestone 1, a friend playtested my game and pointed this out. To fix this, I made the collider's Size smaller in the Inspector. I tested the same gaps again, and the cat could walk through them normally, and the game felt much smoother.
+One technical problem I had was that the cat's `Capsule Collider 2D` was too big. In Milestone 1, a friend playtested my game and reported that the cat got stuck in some gaps that looked wide enough to pass through, and that its movement felt jerky. Since the gaps looked fine visually, I suspected the problem was the collision shape rather than the level layout. When I selected the cat, the collider outline in the Scene view was larger than the gaps, so the physics engine was treating the cat as bigger than it looked.
+
+To fix this, I reduced the collider's Size in the Inspector so it fit the cat's body more closely. I tested the same gaps again, and the cat could walk through them normally and the movement felt much smoother. I also checked that the ground check in my `Player` class's `OnCollisionStay2D()` still worked, so the cat could still jump. I learned that the player sees the sprite, but the physics engine only uses the collider, so the two need to match for movement to feel right.
 
 ## Playtesting Reports
 ### Milestone 1
